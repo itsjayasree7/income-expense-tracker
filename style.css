@@ -1,0 +1,255 @@
+/* ---------- Colour and spacing variables ---------- */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7280;
+  --border: #d9dee3;
+  --primary: #2563eb;
+  --income: #16a34a;
+  --expense: #dc2626;
+  --radius: 10px;
+  --gap: 1rem;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+header,
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: var(--primary);
+  color: #fff;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+section {
+  background: var(--surface);
+  padding: var(--gap);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+/* ---------- Summary cards (Grid) ---------- */
+#total-income,
+#total-expenses,
+#balance {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+section:first-of-type {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--gap);
+}
+
+section:first-of-type h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.card {
+  padding: var(--gap);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+#total-income {
+  color: var(--income);
+}
+
+#total-expenses {
+  color: var(--expense);
+}
+
+/* ---------- Form (Flexbox) ---------- */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input,
+select {
+  padding: 0.6rem;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+}
+
+input:hover,
+select:hover {
+  border-color: var(--primary);
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.4);
+  outline-offset: 1px;
+  border-color: var(--primary);
+}
+
+button {
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+#error-message {
+  color: var(--expense);
+  font-weight: 600;
+  min-height: 1.5rem;
+  margin: 0.5rem 0 0;
+}
+
+/* ---------- Transaction list ---------- */
+#transaction-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--gap) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#transaction-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-left-width: 6px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+#transaction-list li:hover {
+  background: var(--bg);
+}
+
+/* Income = green, expense = red */
+#transaction-list li.income {
+  border-left-color: var(--income);
+}
+
+#transaction-list li.expense {
+  border-left-color: var(--expense);
+}
+
+.amount-income {
+  color: var(--income);
+  font-weight: 700;
+}
+
+.amount-expense {
+  color: var(--expense);
+  font-weight: 700;
+}
+
+.delete-btn {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+  background: var(--expense);
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+}
+
+#empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: var(--gap);
+}
+
+/* ---------- Tablet (600px and up) ---------- */
+@media (min-width: 600px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  #transaction-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--gap);
+  }
+
+  #transaction-form button,
+  #transaction-form #error-message {
+    grid-column: 1 / -1;
+  }
+
+  #transaction-form button {
+    justify-self: start;
+  }
+}
+
+/* ---------- Laptop (1024px and up) ---------- */
+@media (min-width: 1024px) {
+  main {
+    max-width: 1000px;
+  }
+
+  #transaction-form {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
