@@ -26,5 +26,3 @@ HTML5 (semantic tags), CSS3 (Flexbox, Grid, media queries), JavaScript ES6+, Git
 ![Desktop view](screenshots/desktop.png)
 ![Mobile view](screenshots/mobile.png)
 
-## AI usage
-I used an AI assistant (Claude) for planning the project steps, generating starter code for the HTML, CSS and JavaScript, and debugging setup problems. I have read every line, tested the app, and can explain how it works, including `render()`, event delegation, and `filter`/`reduce`.
